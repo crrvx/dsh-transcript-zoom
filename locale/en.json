@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Main Text Zoom",
+    "description": "Scales only the conversation transcript (the 正文) and leaves the input box, sidebar, header and app chrome untouched; it is independent of Settings → Font size, and the two factors multiply. Use the A− / percentage / A+ chip at the left of the composer tool row under the message box: A+ and A− step the transcript between 80% and 200% in 10% steps, and clicking the percentage returns it to 100%. The choice is remembered in this browser and applies to every conversation in it; images, tables and code inside the transcript scale with the text. It changes only what you see: nothing is sent to the model and no session data changes. Turning the plugin off restores the default size immediately; the saved percentage stays in this browser.",
+    "detail": "docs/DETAIL.md"
+  }
+}

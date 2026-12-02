@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Transcript zoom: two messages scaled larger while the composer keeps its own size">
+  <rect width="640" height="300" fill="#141519"/>
+  <rect x="48" y="24" width="544" height="184" rx="16" fill="#1b1c20" stroke="#2a2c33"/>
+  <rect x="76" y="48" width="300" height="14" rx="7" fill="#3a3d46"/>
+  <rect x="76" y="74" width="452" height="14" rx="7" fill="#2c2f36"/>
+  <rect x="76" y="100" width="404" height="14" rx="7" fill="#2c2f36"/>
+  <rect x="76" y="126" width="436" height="14" rx="7" fill="#2c2f36"/>
+  <rect x="76" y="152" width="212" height="14" rx="7" fill="#2c2f36"/>
+  <path d="M556 64 v56" stroke="#8ab4ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M547 72 l9 -9 9 9 M547 112 l9 9 9 -9" fill="none" stroke="#8ab4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="228" width="544" height="48" rx="14" fill="#1b1c20" stroke="#2a2c33"/>
+  <rect x="68" y="244" width="150" height="12" rx="6" fill="#3a3d46"/>
+  <rect x="68" y="266" width="26" height="4" rx="2" fill="#2c2f36"/>
+  <g transform="translate(300 232)">
+    <rect x="0" y="0" width="232" height="28" rx="8" fill="none" stroke="#3a3d46"/>
+    <text x="30" y="19" fill="#8ab4ff" font-family="system-ui, sans-serif" font-size="14" font-weight="600">A−</text>
+    <text x="86" y="19" fill="#f0f1f5" font-family="system-ui, sans-serif" font-size="14" font-weight="600">130%</text>
+    <text x="178" y="19" fill="#8ab4ff" font-family="system-ui, sans-serif" font-size="14" font-weight="600">A+</text>
+  </g>
+  <text x="48" y="216" fill="#6d7280" font-family="system-ui, sans-serif" font-size="12">transcript 130%</text>
+  <text x="470" y="216" fill="#6d7280" font-family="system-ui, sans-serif" font-size="12">composer unchanged</text>
+</svg>
+

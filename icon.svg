@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Main text zoom">
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#1b1c20"/>
+  <path d="M18 44 L26 22 L30 22 L38 44 M21.6 37 L34.4 37" fill="none" stroke="#8ab4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 24 v16 M39.5 31.5 L46 24 L52.5 31.5" fill="none" stroke="#f0f1f5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 50 h12" stroke="#f0f1f5" stroke-width="3.4" stroke-linecap="round"/>
+</svg>
+
