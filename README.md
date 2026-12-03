@@ -7,7 +7,7 @@
 <p align="center"><strong>只缩放会话正文，输入框与界面其余部分保持原样</strong></p>
 
 <p align="center">
-  <a href="https://github.com/crrvx/dsh-zoom-main-text"><img src="https://img.shields.io/badge/version-v0.1.1-8AB4FF?labelColor=1B1C20" alt="版本 v0.1.1"></a>
+  <a href="https://github.com/crrvx/dsh-zoom-main-text"><img src="https://img.shields.io/badge/version-v0.1.2-8AB4FF?labelColor=1B1C20" alt="版本 v0.1.2"></a>
   <img src="https://img.shields.io/badge/platform-DSH%20Web-2F2A22?labelColor=1B1C20" alt="平台 DSH Web">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-F0F1F5?labelColor=1B1C20" alt="许可证 AGPL-3.0"></a>
 </p>
