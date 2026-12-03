@@ -1,6 +1,7 @@
-// Transcript text zoom for DSH: a compact A−/%/A+ control in the composer tool
-// row and one document-level stylesheet that scales only the text inside the
-// chat transcript.
+// Transcript text zoom for DSH: one chip in the composer tool row shows the
+// current factor and edits it — left click enlarges, right click shrinks, swipe
+// up resets, hover or swipe down shows a hint. A document-level stylesheet
+// scales only the text inside the chat transcript.
 //
 // The stylesheet is installed by apply() and removed on dispose, so a stored
 // zoom is in effect before the composer mounts. Inside [data-chat-flow] it
@@ -15,22 +16,22 @@ window.__ModuleLoader__.load({
 
     const NS = 'dsh-zoom-main-text'
     const STORAGE_KEY = 'dsh-zoom-main-text:zoom'
-    const MIN = 0.8
-    const MAX = 2
+    const MIN = 0.5
+    const MAX = 2.5
     const STEP = 0.1
+    const SWIPE = 16
+    const HINT_MS = 2200
 
     const zh = {
       'zoom.area': '正文文字缩放',
-      'zoom.in': '放大正文文字',
-      'zoom.out': '缩小正文文字',
-      'zoom.value': '正文文字缩放 {value}，点击恢复 100%；只缩放会话正文里的文字，并应用于所有会话',
+      'zoom.value': '正文文字缩放 {value}；左击放大，右击缩小，上滑恢复 1',
+      'zoom.hint': '左击放大 · 右击缩小 · 上滑恢复 1',
       'zoom.status': '正文文字缩放 {value}',
     }
     const en = {
       'zoom.area': 'Transcript text zoom',
-      'zoom.in': 'Increase the transcript text size',
-      'zoom.out': 'Decrease the transcript text size',
-      'zoom.value': 'Transcript text zoom {value}; click to reset to 100%. Scales only the text inside the transcript, in every conversation',
+      'zoom.value': 'Transcript text zoom {value}; click to enlarge, right-click to shrink, swipe up to reset 1',
+      'zoom.hint': 'Click to enlarge · right-click to shrink · swipe up to reset 1',
       'zoom.status': 'Transcript text zoom {value}',
     }
 
@@ -39,6 +40,8 @@ window.__ModuleLoader__.load({
       const clamped = Math.min(MAX, Math.max(MIN, stepped))
       return Number.parseFloat(clamped.toFixed(2))
     }
+
+    const format = (value) => String(Number.parseFloat(value.toFixed(1)))
 
     const read = () => {
       try {
@@ -77,14 +80,13 @@ window.__ModuleLoader__.load({
     const getZoom = () => zoom
 
     const controlCss = [
-      '.dsh-zmt{display:inline-flex;align-items:center;box-sizing:border-box;height:28px;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-sm);color:var(--dsw-alias-label-secondary);font-family:var(--dsw-font-family);overflow:hidden}',
-      '.dsh-zmt__button{appearance:none;margin:0;border:0;padding:0 7px;height:100%;min-width:26px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:500;line-height:20px;cursor:pointer}',
-      '.dsh-zmt__button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}',
-      '.dsh-zmt__button:focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary));outline-offset:-2px}',
-      '.dsh-zmt__button:disabled{color:var(--dsw-alias-label-dimmed);cursor:default}',
-      '.dsh-zmt__value{min-width:46px;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}',
+      '.dsh-zmt{position:relative;display:inline-flex;align-items:center}',
+      '.dsh-zmt__button{appearance:none;box-sizing:border-box;margin:0;padding:0 8px;height:28px;min-width:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-primary);font-family:var(--dsw-font-family);font-size:13px;font-weight:500;line-height:20px;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}',
+      '.dsh-zmt__button:hover{background:var(--dsw-alias-interactive-bg-hover)}',
+      '.dsh-zmt__button:focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary));outline-offset:2px}',
+      '.dsh-zmt__hint{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);z-index:30;padding:4px 8px;border-radius:var(--dsw-radius-sm);background:var(--dsw-alias-tooltip-bg,var(--dsw-specific-menu));color:var(--dsw-alias-tooltip-label,var(--dsw-alias-label-on-color));font-family:var(--dsw-font-family);font-size:12px;line-height:16px;white-space:nowrap;pointer-events:none}',
       '.dsh-zmt__live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}',
-      '@media (max-width:520px){.dsh-zmt__button{padding:0 5px;min-width:24px}.dsh-zmt__value{min-width:42px}}',
+      '@media (max-width:520px){.dsh-zmt__button{min-width:30px;padding:0 6px}}',
     ].join('')
 
     // Multiply the content size inside the transcript and rebuild the markdown
@@ -99,41 +101,127 @@ window.__ModuleLoader__.load({
     function ZoomControl(props) {
       const t = typeof props.t === 'function' ? props.t : (key) => key
       const current = React.useSyncExternalStore(subscribe, getZoom, getZoom)
-      const percent = Math.round(current * 100) + '%'
+      const display = format(current)
+      const [hintOpen, setHintOpen] = React.useState(false)
+      const hintTimer = React.useRef(0)
+      const hoverTimer = React.useRef(0)
+      const gesture = React.useRef(null)
+      const suppressClick = React.useRef(false)
+      const lastPointer = React.useRef('mouse')
+
+      React.useEffect(() => () => {
+        window.clearTimeout(hintTimer.current)
+        window.clearTimeout(hoverTimer.current)
+      }, [])
+
+      const showHint = (autoHide) => {
+        window.clearTimeout(hintTimer.current)
+        setHintOpen(true)
+        if (autoHide !== false) hintTimer.current = window.setTimeout(() => setHintOpen(false), HINT_MS)
+      }
+      const hideHint = () => {
+        window.clearTimeout(hintTimer.current)
+        window.clearTimeout(hoverTimer.current)
+        setHintOpen(false)
+      }
       const step = (delta) => setZoom(getZoom() + delta)
       // Keep the caret in the composer draft, as the host's own composer buttons do.
       const keepFocus = (event) => event.preventDefault()
+
+      const onPointerDown = (event) => {
+        lastPointer.current = event.pointerType
+        if (event.pointerType === 'mouse' && event.button !== 0) return
+        suppressClick.current = false
+        gesture.current = { y: event.clientY, moved: false }
+        try { event.currentTarget.setPointerCapture(event.pointerId) } catch (reason) {}
+      }
+      const onPointerMove = (event) => {
+        const active = gesture.current
+        if (active === null) return
+        if (Math.abs(event.clientY - active.y) > 6) active.moved = true
+      }
+      const onPointerUp = (event) => {
+        const active = gesture.current
+        gesture.current = null
+        if (active === null) return
+        try { event.currentTarget.releasePointerCapture(event.pointerId) } catch (reason) {}
+        const dy = event.clientY - active.y
+        if (!active.moved && Math.abs(dy) < SWIPE) return
+        suppressClick.current = true
+        event.preventDefault()
+        if (dy <= -SWIPE) {
+          setZoom(1)
+          showHint()
+        } else if (dy >= SWIPE) {
+          showHint()
+        }
+      }
+      const onPointerCancel = () => { gesture.current = null }
+      const onClick = (event) => {
+        if (suppressClick.current) {
+          suppressClick.current = false
+          event.preventDefault()
+          return
+        }
+        step(STEP)
+      }
+      const onContextMenu = (event) => {
+        event.preventDefault()
+        if (lastPointer.current === 'touch') return
+        step(-STEP)
+      }
+      const onPointerEnter = (event) => {
+        if (event.pointerType !== 'mouse') return
+        window.clearTimeout(hoverTimer.current)
+        hoverTimer.current = window.setTimeout(() => showHint(false), 350)
+      }
+      const onPointerLeave = () => {
+        window.clearTimeout(hoverTimer.current)
+        if (gesture.current === null) hideHint()
+      }
+      const onKeyDown = (event) => {
+        const key = event.key
+        if (key === 'ArrowUp' || key === '+' || key === '=') {
+          event.preventDefault()
+          step(STEP)
+        } else if (key === 'ArrowDown' || key === '-' || key === '_') {
+          event.preventDefault()
+          step(-STEP)
+        } else if (key === 'Home' || key === '0') {
+          event.preventDefault()
+          setZoom(1)
+        } else {
+          return
+        }
+        showHint()
+      }
+
       return h(
         'span',
-        { className: 'dsh-zmt', role: 'group', 'aria-label': t('zoom.area') },
+        { className: 'dsh-zmt' },
         h('button', {
           type: 'button',
           className: 'dsh-zmt__button',
-          title: t('zoom.out'),
-          'aria-label': t('zoom.out'),
-          disabled: current <= MIN,
+          'aria-label': t('zoom.value', { value: display }),
+          'aria-keyshortcuts': 'ArrowUp ArrowDown Home',
           onMouseDown: keepFocus,
-          onClick: () => step(-STEP),
-        }, 'A−'),
-        h('button', {
-          type: 'button',
-          className: 'dsh-zmt__button dsh-zmt__value',
-          title: t('zoom.value', { value: percent }),
-          'aria-label': t('zoom.value', { value: percent }),
-          onMouseDown: keepFocus,
-          onClick: () => setZoom(1),
-        }, percent),
-        h('button', {
-          type: 'button',
-          className: 'dsh-zmt__button',
-          title: t('zoom.in'),
-          'aria-label': t('zoom.in'),
-          disabled: current >= MAX,
-          onMouseDown: keepFocus,
-          onClick: () => step(STEP),
-        }, 'A+'),
+          onPointerDown: onPointerDown,
+          onPointerMove: onPointerMove,
+          onPointerUp: onPointerUp,
+          onPointerCancel: onPointerCancel,
+          onPointerEnter: onPointerEnter,
+          onPointerLeave: onPointerLeave,
+          onFocus: () => showHint(false),
+          onBlur: hideHint,
+          onClick: onClick,
+          onContextMenu: onContextMenu,
+          onKeyDown: onKeyDown,
+        }, display),
+        hintOpen
+          ? h('span', { className: 'dsh-zmt__hint', 'aria-hidden': 'true' }, t('zoom.hint'))
+          : null,
         h('span', { className: 'dsh-zmt__live', role: 'status', 'aria-live': 'polite' },
-          t('zoom.status', { value: percent })),
+          t('zoom.status', { value: display })),
       )
     }
 

@@ -2,7 +2,7 @@
   "name": "dsh-zoom-main-text",
   "version": "0.1.1",
   "private": true,
-  "description": "Zooms the text of the conversation transcript (正文) — A−/A+ chips in the composer tool row, 80%–200%, remembered per browser.",
+  "description": "Zooms the text of the conversation transcript (正文) — one factor chip: click to enlarge, right-click to shrink, swipe up to reset, 0.5–2.5, remembered per browser.",
   "type": "module",
   "exports": {
     ".": "./index.js",
