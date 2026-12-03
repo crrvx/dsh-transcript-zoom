@@ -20,9 +20,10 @@
 
 A DeepSeek Harness plugin that zooms only the conversation transcript (正文).
 
-DSH's font-size setting scales conversation text and the composer draft together. This plugin
-scales just the message column, from the composer tool row: `A−` / `percentage` / `A+`,
-80%–200% in 10% steps, remembered per browser and shared by every conversation in it.
+DSH's font-size setting scales text across the whole interface, but it cannot target just the
+plain text in the conversation transcript. This plugin adds exactly that, scaling only the text
+in the message column, from the composer tool row: `A−` / `percentage` / `A+`, 80%–200% in 10% steps,
+remembered per browser and shared by every conversation in it.
 
 ## Where it appears
 
@@ -32,16 +33,19 @@ chips. The percentage is a reset button: clicking it returns the transcript to 1
 ## What it does not change
 
 The input box, header, sidebar, app chrome, and the font-size setting keep their own size.
-Images, tables and code inside the transcript scale with its text. The zoom is stored in this
-browser only, sends nothing to the model, and does not touch session data.
+Inside the transcript only text scales: headings, lists, tables and quotes follow the factor,
+while images keep their size and code blocks keep the separate code-font setting. The zoom is
+stored in this browser only, sends nothing to the model, and does not touch session data.
 
 ## Notes
 
-- The transcript keeps the width set by the chat-width control; the zoom divides that width
-  by the same factor, so lines reflow instead of the column growing wider than the composer.
+- Only type sizes change, not the layout: the column keeps the width set by the chat-width
+  control, while images, borders and spacing keep their size and text reflows as usual.
 - Only the default chat transcript (`[data-chat-flow]`) is scaled. Other conversation views
   keep their own typography, because they do not share that column.
 - Disable or remove the plugin to restore the default size; the chosen percentage stays in this
   browser's localStorage and comes back if the plugin is enabled again.
-- Settings → Font size still scales the transcript and the composer draft together; the two are
-  independent, so a 130% font size plus a 130% transcript zoom gives 169% text in the transcript.
+- Settings → Font size scales text across the whole interface (transcript, tool rows, composer,
+  sidebar previews) and cannot target the transcript alone; this plugin's zoom applies only to
+  the transcript column, and the two are independent and multiply — a 130% font size plus a
+  130% zoom gives 169% text in the transcript.

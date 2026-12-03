@@ -1,11 +1,12 @@
-// Transcript zoom for DSH: a compact A−/%/A+ control in the composer tool row
-// and one document-level stylesheet that scales only the chat transcript.
+// Transcript text zoom for DSH: a compact A−/%/A+ control in the composer tool
+// row and one document-level stylesheet that scales only the text inside the
+// chat transcript.
 //
 // The stylesheet is installed by apply() and removed on dispose, so a stored
-// zoom is in effect before the composer mounts. The conversation root, sidebar,
-// header and composer keep their size: only [data-chat-flow] (the message
-// column) is scaled, and its max-width is divided by the same factor so the
-// transcript keeps the width the composer and the chat-width setting give it.
+// zoom is in effect before the composer mounts. Inside [data-chat-flow] it
+// re-declares the content font size and rebuilds the markdown token ladder from
+// it; images, borders, spacing, the composer, sidebar and app chrome keep their
+// own size, and code keeps the separate code-font setting.
 window.__ModuleLoader__.load({
   id: 'dsh-zoom-main-text',
   factory(require) {
@@ -19,18 +20,18 @@ window.__ModuleLoader__.load({
     const STEP = 0.1
 
     const zh = {
-      'zoom.area': '正文缩放',
-      'zoom.in': '放大正文',
-      'zoom.out': '缩小正文',
-      'zoom.value': '正文缩放 {value}，点击恢复 100%；只影响会话正文，并应用于所有会话',
-      'zoom.status': '正文缩放 {value}',
+      'zoom.area': '正文文字缩放',
+      'zoom.in': '放大正文文字',
+      'zoom.out': '缩小正文文字',
+      'zoom.value': '正文文字缩放 {value}，点击恢复 100%；只缩放会话正文里的文字，并应用于所有会话',
+      'zoom.status': '正文文字缩放 {value}',
     }
     const en = {
-      'zoom.area': 'Transcript zoom',
-      'zoom.in': 'Zoom the transcript in',
-      'zoom.out': 'Zoom the transcript out',
-      'zoom.value': 'Transcript zoom {value}; click to reset to 100%. Affects the transcript only, in every conversation',
-      'zoom.status': 'Transcript zoom {value}',
+      'zoom.area': 'Transcript text zoom',
+      'zoom.in': 'Increase the transcript text size',
+      'zoom.out': 'Decrease the transcript text size',
+      'zoom.value': 'Transcript text zoom {value}; click to reset to 100%. Scales only the text inside the transcript, in every conversation',
+      'zoom.status': 'Transcript text zoom {value}',
     }
 
     const normalize = (value) => {
@@ -86,14 +87,13 @@ window.__ModuleLoader__.load({
       '@media (max-width:520px){.dsh-zmt__button{padding:0 5px;min-width:24px}.dsh-zmt__value{min-width:42px}}',
     ].join('')
 
-    const transcriptCss = (factor) => {
-      if (factor === 1) return ''
-      const column = '[data-conversation-content] [data-chat-flow]:not([data-chat-flow] *)'
-      return column + '{zoom:' + factor + ';max-width:calc(var(--dsh-chat-content-width, 748px) / ' + factor + ')}'
-    }
+    // Multiply the content size inside the transcript and rebuild the markdown
+    // ladder from it. The theme resolves that ladder on body, so it has to be
+    // re-declared in the transcript scope to follow the factor.
+    const transcriptCss = "[data-conversation-content]{--dsh-zmt-base:var(--dsh-content-font-size, 14px)}[data-conversation-content] [data-chat-flow]:not([data-chat-flow] *){--dsh-content-font-size:calc(var(--dsh-zmt-base) * var(--dsh-zmt-factor, 1));--dsh-content-font-delta:calc(var(--dsh-content-font-size) - 14px);--dsh-content-font-size-secondary:min(calc(var(--dsh-content-font-size) - 1px), max(13px, calc(var(--dsh-content-font-size) - 2px)));--dsh-content-font-delta-secondary:calc(var(--dsh-content-font-size-secondary) - 13px);--dsw-font-markdown-h1:700 calc(21px + var(--dsh-content-font-delta)) / calc(30px + var(--dsh-content-font-delta)) var(--dsw-font-family);--dsw-font-markdown-h1-font-size:calc(21px + var(--dsh-content-font-delta));--dsw-font-markdown-h1-line-height:calc(30px + var(--dsh-content-font-delta));--dsw-font-markdown-h2:700 calc(19px + var(--dsh-content-font-delta)) / calc(28px + var(--dsh-content-font-delta)) var(--dsw-font-family);--dsw-font-markdown-h2-font-size:calc(19px + var(--dsh-content-font-delta));--dsw-font-markdown-h2-line-height:calc(28px + var(--dsh-content-font-delta));--dsw-font-markdown-h3:700 calc(18px + var(--dsh-content-font-delta)) / calc(26px + var(--dsh-content-font-delta)) var(--dsw-font-family);--dsw-font-markdown-h3-font-size:calc(18px + var(--dsh-content-font-delta));--dsw-font-markdown-h3-line-height:calc(26px + var(--dsh-content-font-delta));--dsw-font-markdown-h4:600 var(--dsh-content-font-size) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);--dsw-font-markdown-h4-font-size:var(--dsh-content-font-size);--dsw-font-markdown-h4-line-height:calc(24px + var(--dsh-content-font-delta));--dsw-font-markdown-base:var(--dsh-content-font-size) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);--dsw-font-markdown-base-font-size:var(--dsh-content-font-size);--dsw-font-markdown-base-line-height:calc(24px + var(--dsh-content-font-delta));--dsw-font-markdown-base-strong:600 var(--dsh-content-font-size) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);--dsw-font-markdown-base-strong-font-size:var(--dsh-content-font-size);--dsw-font-markdown-base-strong-line-height:calc(24px + var(--dsh-content-font-delta));--dsw-font-markdown-base-italic:italic var(--dsh-content-font-size) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);--dsw-font-markdown-base-italic-font-size:var(--dsh-content-font-size);--dsw-font-markdown-base-italic-line-height:calc(24px + var(--dsh-content-font-delta));--dsw-font-markdown-base-strong-italic:italic 600 var(--dsh-content-font-size) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);--dsw-font-markdown-base-strong-italic-font-size:var(--dsh-content-font-size);--dsw-font-markdown-base-strong-italic-line-height:calc(24px + var(--dsh-content-font-delta));--dsw-font-markdown-table:var(--dsh-content-font-size-secondary) / calc(22px + var(--dsh-content-font-delta-secondary, 0px)) var(--dsw-font-family);--dsw-font-markdown-table-font-size:var(--dsh-content-font-size-secondary);--dsw-font-markdown-table-line-height:calc(22px + var(--dsh-content-font-delta-secondary, 0px));--dsw-font-markdown-table-head:500 var(--dsh-content-font-size-secondary) / calc(22px + var(--dsh-content-font-delta-secondary, 0px)) var(--dsw-font-family);--dsw-font-markdown-table-head-font-size:var(--dsh-content-font-size-secondary);--dsw-font-markdown-table-head-line-height:calc(22px + var(--dsh-content-font-delta-secondary, 0px));}"
 
-    const renderStyles = (style) => {
-      style.textContent = controlCss + transcriptCss(getZoom())
+    const setFactor = (factor) => {
+      document.documentElement.style.setProperty('--dsh-zmt-factor', String(factor))
     }
 
     function ZoomControl(props) {
@@ -145,14 +145,17 @@ window.__ModuleLoader__.load({
           'dsh-zoom-main-text: dictionaries',
         )
         ctx.effect(() => {
+          const root = document.documentElement
           const style = document.createElement('style')
           style.setAttribute('data-plugin', NS)
+          style.textContent = controlCss + transcriptCss
           document.head.appendChild(style)
-          renderStyles(style)
-          const stop = subscribe(() => renderStyles(style))
+          setFactor(getZoom())
+          const stop = subscribe(() => setFactor(getZoom()))
           return () => {
             stop()
             style.remove()
+            root.style.removeProperty('--dsh-zmt-factor')
           }
         }, 'dsh-zoom-main-text: zoom stylesheet')
         ctx.effect(() => {
