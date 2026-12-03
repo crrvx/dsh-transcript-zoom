@@ -1,6 +1,22 @@
-<p align="center"><a href="README.md">中文</a> | <b>English</b></p>
+<p align="center">
+  <img src="icon.svg" width="96" alt="dsh-zoom-main-text icon: A− and A+ for scaling the transcript">
+</p>
 
-# dsh-zoom-main-text
+<h1 align="center">dsh-zoom-main-text</h1>
+
+<p align="center"><strong>Scales only the conversation transcript; the composer and app chrome keep their size</strong></p>
+
+<p align="center">
+  <a href="https://github.com/crrvx/dsh-zoom-main-text"><img src="https://img.shields.io/badge/version-v0.1.0-8AB4FF?labelColor=1B1C20" alt="version v0.1.0"></a>
+  <img src="https://img.shields.io/badge/platform-DSH%20Web-2F2A22?labelColor=1B1C20" alt="platform DSH Web">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-F0F1F5?labelColor=1B1C20" alt="license AGPL-3.0"></a>
+</p>
+
+<p align="center">
+  <img src="docs/preview.svg" width="640" alt="Two transcript messages enlarged to 130%, composer unchanged">
+</p>
+
+[中文](README.md) | English
 
 A DeepSeek Harness plugin that zooms only the conversation transcript (正文).
 

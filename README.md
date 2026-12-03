@@ -1,6 +1,22 @@
-<p align="center"><b>中文</b> | <a href="README.en.md">English</a></p>
+<p align="center">
+  <img src="icon.svg" width="96" alt="dsh-zoom-main-text 图标：A− 与 A+ 表示缩放正文">
+</p>
 
-# dsh-zoom-main-text
+<h1 align="center">dsh-zoom-main-text</h1>
+
+<p align="center"><strong>只缩放会话正文，输入框与界面其余部分保持原样</strong></p>
+
+<p align="center">
+  <a href="https://github.com/crrvx/dsh-zoom-main-text"><img src="https://img.shields.io/badge/version-v0.1.0-8AB4FF?labelColor=1B1C20" alt="版本 v0.1.0"></a>
+  <img src="https://img.shields.io/badge/platform-DSH%20Web-2F2A22?labelColor=1B1C20" alt="平台 DSH Web">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-F0F1F5?labelColor=1B1C20" alt="许可证 AGPL-3.0"></a>
+</p>
+
+<p align="center">
+  <img src="docs/preview.svg" width="640" alt="正文放大到 130% 后两条消息变大，输入框保持原尺寸">
+</p>
+
+中文 | [English](README.en.md)
 
 一个只缩放会话正文的 DeepSeek Harness 插件。
 
