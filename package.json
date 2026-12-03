@@ -1,5 +1,5 @@
 {
-  "name": "dsh-zoom-main-text",
+  "name": "dsh-transcript-zoom",
   "version": "0.1.2",
   "private": true,
   "description": "Zooms the text of the conversation transcript (正文) — one factor chip: click to enlarge, right-click to shrink, swipe up to reset, 0.5–2.5, remembered per browser.",

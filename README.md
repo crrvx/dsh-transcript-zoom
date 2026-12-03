@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="icon.svg" width="96" alt="dsh-zoom-main-text 图标：字母 A 与上下箭头表示缩放正文">
+  <img src="icon.svg" width="96" alt="dsh-transcript-zoom 图标：字母 A 与上下箭头表示缩放正文">
 </p>
 
-<h1 align="center">dsh-zoom-main-text</h1>
+<h1 align="center">dsh-transcript-zoom</h1>
 
 <p align="center"><strong>只缩放会话正文，输入框与界面其余部分保持原样</strong></p>
 
 <p align="center">
-  <a href="https://github.com/crrvx/dsh-zoom-main-text"><img src="https://img.shields.io/badge/version-v0.1.2-8AB4FF?labelColor=1B1C20" alt="版本 v0.1.2"></a>
+  <a href="https://github.com/crrvx/dsh-transcript-zoom"><img src="https://img.shields.io/badge/version-v0.1.2-8AB4FF?labelColor=1B1C20" alt="版本 v0.1.2"></a>
   <img src="https://img.shields.io/badge/platform-DSH%20Web-2F2A22?labelColor=1B1C20" alt="平台 DSH Web">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-F0F1F5?labelColor=1B1C20" alt="许可证 AGPL-3.0"></a>
 </p>

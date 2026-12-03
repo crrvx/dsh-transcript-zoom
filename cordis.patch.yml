@@ -1,5 +1,5 @@
-# Bundle layer for dsh-zoom-main-text.
+# Bundle layer for dsh-transcript-zoom.
 - insert:
-    - id: dsh-zoom-main-text
-      name: dsh-zoom-main-text
+    - id: dsh-transcript-zoom
+      name: dsh-transcript-zoom
 

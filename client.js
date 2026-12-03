@@ -9,13 +9,13 @@
 // it; images, borders, spacing, the composer, sidebar and app chrome keep their
 // own size, and code keeps the separate code-font setting.
 window.__ModuleLoader__.load({
-  id: 'dsh-zoom-main-text',
+  id: 'dsh-transcript-zoom',
   factory(require) {
     const React = require('react')
     const h = React.createElement
 
-    const NS = 'dsh-zoom-main-text'
-    const STORAGE_KEY = 'dsh-zoom-main-text:zoom'
+    const NS = 'dsh-transcript-zoom'
+    const STORAGE_KEY = 'dsh-transcript-zoom:zoom'
     const MIN = 0.5
     const MAX = 2.5
     const STEP = 0.1
@@ -230,7 +230,7 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         ctx.effect(
           () => ctx.locale.register(NS, { zh, en }),
-          'dsh-zoom-main-text: dictionaries',
+          'dsh-transcript-zoom: dictionaries',
         )
         ctx.effect(() => {
           const root = document.documentElement
@@ -245,7 +245,7 @@ window.__ModuleLoader__.load({
             style.remove()
             root.style.removeProperty('--dsh-zmt-factor')
           }
-        }, 'dsh-zoom-main-text: zoom stylesheet')
+        }, 'dsh-transcript-zoom: zoom stylesheet')
         ctx.effect(() => {
           const onStorage = (event) => {
             if (event.key !== STORAGE_KEY && event.key !== null) return
@@ -254,7 +254,7 @@ window.__ModuleLoader__.load({
           }
           window.addEventListener('storage', onStorage)
           return () => window.removeEventListener('storage', onStorage)
-        }, 'dsh-zoom-main-text: cross-window sync')
+        }, 'dsh-transcript-zoom: cross-window sync')
         ctx.slots.inject('conversation.input.left', () => ctx.slots.register({
           name: 'conversation.input.left',
           id: NS,
