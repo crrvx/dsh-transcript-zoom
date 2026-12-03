@@ -1,30 +1,22 @@
+<p align="center"><b>中文</b> | <a href="README.en.md">English</a></p>
+
 # dsh-zoom-main-text
 
-A DeepSeek Harness plugin that zooms only the conversation transcript (正文).
+一个只缩放会话正文的 DeepSeek Harness 插件。
 
-DSH's font-size setting scales conversation text and the composer draft together. This plugin
-scales just the message column, from the composer tool row: `A−` / `percentage` / `A+`,
-80%–200% in 10% steps, remembered per browser and shared by every conversation in it.
+DSH 自带的字号设置会把会话文字和输入框草稿一起放大。本插件只缩放消息列：控件在输入框下方的工具行里，`A−` / `百分比` / `A+`，以 10% 为一档在 80%–200% 之间调整，倍率记在本浏览器，对本浏览器的每个会话生效。
 
-## Where it appears
+## 控件位置
 
-Left side of the composer tool row, under the message box, beside the access-mode and plan
-chips. The percentage is a reset button: clicking it returns the transcript to 100%.
+输入框下方工具行的左侧，紧挨访问模式与计划 chip。中间的百分比就是复位按钮：点一下正文回到 100%。
 
-## What it does not change
+## 不会改变什么
 
-The input box, header, sidebar, app chrome, and the font-size setting keep their own size.
-Images, tables and code inside the transcript scale with its text. The zoom is stored in this
-browser only, sends nothing to the model, and does not touch session data.
+输入框、页头、侧栏和界面其余部分保持原尺寸，字号设置也不受影响。正文里的图片、表格和代码会随正文一起缩放。倍率只保存在本浏览器，不发送给模型，也不改动任何会话数据。
 
-## Notes
+## 说明
 
-- The transcript keeps the width set by the chat-width control; the zoom divides that width
-  by the same factor, so lines reflow instead of the column growing wider than the composer.
-- Only the default chat transcript (`[data-chat-flow]`) is scaled. Other conversation views
-  keep their own typography, because they do not share that column.
-- Disable or remove the plugin to restore the default size; the chosen percentage stays in this
-  browser's localStorage and comes back if the plugin is enabled again.
-- Settings → Font size still scales the transcript and the composer draft together; the two are
-  independent, so a 130% font size plus a 130% transcript zoom gives 169% text in the transcript.
-
+- 正文宽度仍由聊天宽度控件决定；缩放会按同一倍数除回宽度，所以行会重新折行，而不是让消息列比输入框更宽。
+- 只作用于默认聊天视图的正文列（`[data-chat-flow]`）。其他会话视图有各自的排版，不共用这一列，因此不受影响。
+- 停用或移除插件即可恢复默认字号；已选倍率仍留在本浏览器的 localStorage 里，重新启用后继续生效。
+- 「设置 → 字号大小」仍会同时缩放正文与输入框草稿；两者相互独立，所以 130% 字号配 130% 正文缩放，正文里是 169% 的字。
