@@ -23,15 +23,17 @@ A DeepSeek Harness plugin that zooms only the conversation transcript (正文).
 DSH's font-size setting scales text across the whole interface, but it cannot target just the
 plain text in the conversation transcript. This plugin adds exactly that, scaling only the text
 in the message column, from a small chip in the composer tool row that shows the current
-factor (`1`, `1.7`, `0.8`): click to enlarge, right-click to shrink, swipe up to reset to `1`,
-0.5–2.5 in 0.1 steps, remembered per browser and shared by every conversation in it.
+factor (`1`, `1.7`, `0.8`): mouse left click enlarges, right click shrinks, middle click
+resets to `1`; on a touch screen swipe up enlarges, swipe down shrinks and long press resets
+to `1`; 0.5–2.5 in 0.1 steps, remembered per browser and shared by every conversation in it.
 
 ## Where it appears
 
 Left side of the composer tool row, under the message box, beside the access-mode and plan
-chips. The chip shows the current factor: left click adds 0.1, right click subtracts 0.1, and a
-swipe up returns to `1`; hovering or swiping down shows these hints briefly. From the keyboard,
-Arrow Up and Arrow Down step it, and Home or `0` resets.
+chips. The chip shows the current factor: with a mouse, left click adds 0.1, right click
+subtracts 0.1, middle click returns to `1`, and hovering shows these hints briefly; on a touch
+screen, swipe up adds 0.1, swipe down subtracts 0.1, tap shows the hints, and long press returns
+to `1`. From the keyboard, Arrow Up and Arrow Down step it, and Home or `0` resets.
 
 ## What it does not change
 

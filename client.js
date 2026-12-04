@@ -1,6 +1,7 @@
 // Transcript text zoom for DSH: one chip in the composer tool row shows the
-// current factor and edits it — left click enlarges, right click shrinks, swipe
-// up resets, hover or swipe down shows a hint. A document-level stylesheet
+// current factor and edits it — mouse: left click enlarges, right click shrinks,
+// middle click resets, hover shows a hint; touch: swipe up enlarges, swipe down
+// shrinks, tap shows a hint, long press resets. A document-level stylesheet
 // scales only the text inside the chat transcript.
 //
 // The stylesheet is installed by apply() and removed on dispose, so a stored
@@ -20,18 +21,20 @@ window.__ModuleLoader__.load({
     const MAX = 2.5
     const STEP = 0.1
     const SWIPE = 16
+    const MOVE = 6
+    const LONG_PRESS_MS = 550
     const HINT_MS = 2200
 
     const zh = {
       'zoom.area': '正文文字缩放',
-      'zoom.value': '正文文字缩放 {value}；左击放大，右击缩小，上滑恢复 1',
-      'zoom.hint': '左击放大 · 右击缩小 · 上滑恢复 1',
+      'zoom.value': '正文文字缩放 {value}；鼠标左击放大、右击缩小、中击恢复 1；触摸屏上滑放大、下滑缩小、长按恢复 1',
+      'zoom.hint': '单击(坚滑)放缩 · 中击(长按)归1',
       'zoom.status': '正文文字缩放 {value}',
     }
     const en = {
       'zoom.area': 'Transcript text zoom',
-      'zoom.value': 'Transcript text zoom {value}; click to enlarge, right-click to shrink, swipe up to reset 1',
-      'zoom.hint': 'Click to enlarge · right-click to shrink · swipe up to reset 1',
+      'zoom.value': 'Transcript text zoom {value}; mouse: left click enlarges, right click shrinks, middle click resets 1; touch: swipe up enlarges, swipe down shrinks, long press resets 1',
+      'zoom.hint': 'Click/swipe up enlarge · right-click/swipe down shrink · middle click/long press reset 1',
       'zoom.status': 'Transcript text zoom {value}',
     }
 
@@ -105,6 +108,7 @@ window.__ModuleLoader__.load({
       const [hintOpen, setHintOpen] = React.useState(false)
       const hintTimer = React.useRef(0)
       const hoverTimer = React.useRef(0)
+      const longPressTimer = React.useRef(0)
       const gesture = React.useRef(null)
       const suppressClick = React.useRef(false)
       const lastPointer = React.useRef('mouse')
@@ -112,6 +116,7 @@ window.__ModuleLoader__.load({
       React.useEffect(() => () => {
         window.clearTimeout(hintTimer.current)
         window.clearTimeout(hoverTimer.current)
+        window.clearTimeout(longPressTimer.current)
       }, [])
 
       const showHint = (autoHide) => {
@@ -127,42 +132,75 @@ window.__ModuleLoader__.load({
       const step = (delta) => setZoom(getZoom() + delta)
       // Keep the caret in the composer draft, as the host's own composer buttons do.
       const keepFocus = (event) => event.preventDefault()
+      const reset = () => {
+        setZoom(1)
+        showHint()
+      }
 
       const onPointerDown = (event) => {
         lastPointer.current = event.pointerType
-        if (event.pointerType === 'mouse' && event.button !== 0) return
-        suppressClick.current = false
-        gesture.current = { y: event.clientY, moved: false }
+        if (event.pointerType === 'mouse') {
+          if (event.button === 1) {
+            event.preventDefault()
+            suppressClick.current = true
+            reset()
+            return
+          }
+          if (event.button !== 0) return
+          suppressClick.current = false
+          gesture.current = { y: event.clientY, moved: false, touch: false }
+        } else {
+          suppressClick.current = false
+          gesture.current = { y: event.clientY, moved: false, touch: true }
+          window.clearTimeout(longPressTimer.current)
+          longPressTimer.current = window.setTimeout(() => {
+            gesture.current = null
+            suppressClick.current = true
+            reset()
+          }, LONG_PRESS_MS)
+        }
         try { event.currentTarget.setPointerCapture(event.pointerId) } catch (reason) {}
       }
       const onPointerMove = (event) => {
         const active = gesture.current
         if (active === null) return
-        if (Math.abs(event.clientY - active.y) > 6) active.moved = true
+        if (Math.abs(event.clientY - active.y) > MOVE) {
+          active.moved = true
+          if (active.touch) window.clearTimeout(longPressTimer.current)
+        }
       }
       const onPointerUp = (event) => {
+        window.clearTimeout(longPressTimer.current)
         const active = gesture.current
         gesture.current = null
         if (active === null) return
         try { event.currentTarget.releasePointerCapture(event.pointerId) } catch (reason) {}
+        if (!active.touch) return
         const dy = event.clientY - active.y
-        if (!active.moved && Math.abs(dy) < SWIPE) return
         suppressClick.current = true
-        event.preventDefault()
-        if (dy <= -SWIPE) {
-          setZoom(1)
-          showHint()
-        } else if (dy >= SWIPE) {
-          showHint()
+        if (active.moved && dy <= -SWIPE) {
+          step(STEP)
+        } else if (active.moved && dy >= SWIPE) {
+          step(-STEP)
         }
+        showHint()
       }
-      const onPointerCancel = () => { gesture.current = null }
+      const onPointerCancel = () => {
+        window.clearTimeout(longPressTimer.current)
+        gesture.current = null
+      }
       const onClick = (event) => {
         if (suppressClick.current) {
           suppressClick.current = false
           event.preventDefault()
           return
         }
+        if (event.detail === 0) {
+          step(STEP)
+          showHint()
+          return
+        }
+        if (lastPointer.current === 'touch') return
         step(STEP)
       }
       const onContextMenu = (event) => {
@@ -175,9 +213,9 @@ window.__ModuleLoader__.load({
         window.clearTimeout(hoverTimer.current)
         hoverTimer.current = window.setTimeout(() => showHint(false), 350)
       }
-      const onPointerLeave = () => {
+      const onPointerLeave = (event) => {
         window.clearTimeout(hoverTimer.current)
-        if (gesture.current === null) hideHint()
+        if (event.pointerType === 'mouse' && gesture.current === null) hideHint()
       }
       const onKeyDown = (event) => {
         const key = event.key
@@ -195,7 +233,6 @@ window.__ModuleLoader__.load({
         }
         showHint()
       }
-
       return h(
         'span',
         { className: 'dsh-zmt' },
