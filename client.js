@@ -28,7 +28,7 @@ window.__ModuleLoader__.load({
     const zh = {
       'zoom.area': '正文文字缩放',
       'zoom.value': '正文文字缩放 {value}；鼠标左击放大、右击缩小、中击或长按恢复 1；触摸屏上滑放大、下滑缩小、长按恢复 1',
-      'zoom.hint': '单击(坚滑)放缩 · 中击(长按)归1',
+      'zoom.hint': '左击/上滑放大 · 右击/下滑缩小 · 中击或长按恢复 1',
       'zoom.status': '正文文字缩放 {value}',
     }
     const en = {
@@ -188,6 +188,39 @@ window.__ModuleLoader__.load({
       const onPointerCancel = () => {
         window.clearTimeout(longPressTimer.current)
         gesture.current = null
+      }
+      const onPointerEnter = () => {
+        if (lastPointer.current !== 'mouse') return
+        window.clearTimeout(hoverTimer.current)
+        hoverTimer.current = window.setTimeout(() => showHint(false), 350)
+      }
+      const onPointerLeave = () => {
+        window.clearTimeout(hoverTimer.current)
+        hideHint()
+      }
+      const onClick = (event) => {
+        if (suppressClick.current) {
+          event.preventDefault()
+          suppressClick.current = false
+          return
+        }
+        step(STEP)
+      }
+      const onContextMenu = (event) => {
+        event.preventDefault()
+        if (lastPointer.current !== 'touch') step(-STEP)
+      }
+      const onKeyDown = (event) => {
+        if (event.key === 'ArrowUp' || event.key === '+') {
+          event.preventDefault()
+          step(STEP)
+        } else if (event.key === 'ArrowDown' || event.key === '-') {
+          event.preventDefault()
+          step(-STEP)
+        } else if (event.key === 'Home' || event.key === '0') {
+          event.preventDefault()
+          reset()
+        }
       }
 
       return h(
