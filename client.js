@@ -27,14 +27,14 @@ window.__ModuleLoader__.load({
 
     const zh = {
       'zoom.area': '正文文字缩放',
-      'zoom.value': '正文文字缩放 {value}；鼠标左击放大、右击缩小、中击恢复 1；触摸屏上滑放大、下滑缩小、长按恢复 1',
+      'zoom.value': '正文文字缩放 {value}；鼠标左击放大、右击缩小、中击或长按恢复 1；触摸屏上滑放大、下滑缩小、长按恢复 1',
       'zoom.hint': '单击(坚滑)放缩 · 中击(长按)归1',
       'zoom.status': '正文文字缩放 {value}',
     }
     const en = {
       'zoom.area': 'Transcript text zoom',
-      'zoom.value': 'Transcript text zoom {value}; mouse: left click enlarges, right click shrinks, middle click resets 1; touch: swipe up enlarges, swipe down shrinks, long press resets 1',
-      'zoom.hint': 'Click/swipe up enlarge · right-click/swipe down shrink · middle click/long press reset 1',
+      'zoom.value': 'Transcript text zoom {value}; mouse: left click enlarges, right click shrinks, middle click or long press resets 1; touch: swipe up enlarges, swipe down shrinks, long press resets 1',
+      'zoom.hint': 'Click/swipe up enlarge · right-click/swipe down shrink · middle click or long press reset 1',
       'zoom.status': 'Transcript text zoom {value}',
     }
 
@@ -148,33 +148,33 @@ window.__ModuleLoader__.load({
           }
           if (event.button !== 0) return
           suppressClick.current = false
-          gesture.current = { y: event.clientY, moved: false, touch: false }
+          gesture.current = { x: event.clientX, y: event.clientY, moved: false, touch: false }
         } else {
           suppressClick.current = false
-          gesture.current = { y: event.clientY, moved: false, touch: true }
-          window.clearTimeout(longPressTimer.current)
-          longPressTimer.current = window.setTimeout(() => {
-            gesture.current = null
-            suppressClick.current = true
-            reset()
-          }, LONG_PRESS_MS)
+          gesture.current = { x: event.clientX, y: event.clientY, moved: false, touch: true }
         }
+        window.clearTimeout(longPressTimer.current)
+        longPressTimer.current = window.setTimeout(() => {
+          gesture.current = null
+          suppressClick.current = true
+          reset()
+        }, LONG_PRESS_MS)
         try { event.currentTarget.setPointerCapture(event.pointerId) } catch (reason) {}
       }
       const onPointerMove = (event) => {
         const active = gesture.current
         if (active === null) return
-        if (Math.abs(event.clientY - active.y) > MOVE) {
+        if (Math.abs(event.clientX - active.x) > MOVE || Math.abs(event.clientY - active.y) > MOVE) {
           active.moved = true
-          if (active.touch) window.clearTimeout(longPressTimer.current)
+          window.clearTimeout(longPressTimer.current)
         }
       }
       const onPointerUp = (event) => {
         window.clearTimeout(longPressTimer.current)
         const active = gesture.current
         gesture.current = null
-        if (active === null) return
         try { event.currentTarget.releasePointerCapture(event.pointerId) } catch (reason) {}
+        if (active === null) return
         if (!active.touch) return
         const dy = event.clientY - active.y
         suppressClick.current = true
@@ -189,50 +189,7 @@ window.__ModuleLoader__.load({
         window.clearTimeout(longPressTimer.current)
         gesture.current = null
       }
-      const onClick = (event) => {
-        if (suppressClick.current) {
-          suppressClick.current = false
-          event.preventDefault()
-          return
-        }
-        if (event.detail === 0) {
-          step(STEP)
-          showHint()
-          return
-        }
-        if (lastPointer.current === 'touch') return
-        step(STEP)
-      }
-      const onContextMenu = (event) => {
-        event.preventDefault()
-        if (lastPointer.current === 'touch') return
-        step(-STEP)
-      }
-      const onPointerEnter = (event) => {
-        if (event.pointerType !== 'mouse') return
-        window.clearTimeout(hoverTimer.current)
-        hoverTimer.current = window.setTimeout(() => showHint(false), 350)
-      }
-      const onPointerLeave = (event) => {
-        window.clearTimeout(hoverTimer.current)
-        if (event.pointerType === 'mouse' && gesture.current === null) hideHint()
-      }
-      const onKeyDown = (event) => {
-        const key = event.key
-        if (key === 'ArrowUp' || key === '+' || key === '=') {
-          event.preventDefault()
-          step(STEP)
-        } else if (key === 'ArrowDown' || key === '-' || key === '_') {
-          event.preventDefault()
-          step(-STEP)
-        } else if (key === 'Home' || key === '0') {
-          event.preventDefault()
-          setZoom(1)
-        } else {
-          return
-        }
-        showHint()
-      }
+
       return h(
         'span',
         { className: 'dsh-zmt' },
