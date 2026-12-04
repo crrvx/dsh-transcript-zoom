@@ -7,7 +7,7 @@
 <p align="center"><strong>Scales only the conversation transcript; the composer and app chrome keep their size</strong></p>
 
 <p align="center">
-  <a href="https://github.com/crrvx/dsh-transcript-zoom"><img src="https://img.shields.io/badge/version-v0.1.2-8AB4FF?labelColor=1B1C20" alt="version v0.1.2"></a>
+  <a href="https://github.com/crrvx/dsh-transcript-zoom"><img src="https://img.shields.io/badge/version-v0.1.3-8AB4FF?labelColor=1B1C20" alt="version v0.1.3"></a>
   <img src="https://img.shields.io/badge/platform-DSH%20Web-2F2A22?labelColor=1B1C20" alt="platform DSH Web">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-F0F1F5?labelColor=1B1C20" alt="license AGPL-3.0"></a>
 </p>
@@ -52,5 +52,4 @@ stored in this browser only, sends nothing to the model, and does not touch sess
   browser's localStorage and comes back if the plugin is enabled again.
 - Settings → Font size scales text across the whole interface (transcript, tool rows, composer,
   sidebar previews) and cannot target the transcript alone; this plugin's zoom applies only to
-  the transcript column, and the two are independent and multiply — a 130% font size plus a
-  130% zoom gives 169% text in the transcript.
+  the transcript column, and the two are independent and multiply.

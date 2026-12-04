@@ -7,7 +7,7 @@
 <p align="center"><strong>只缩放会话正文，输入框与界面其余部分保持原样</strong></p>
 
 <p align="center">
-  <a href="https://github.com/crrvx/dsh-transcript-zoom"><img src="https://img.shields.io/badge/version-v0.1.2-8AB4FF?labelColor=1B1C20" alt="版本 v0.1.2"></a>
+  <a href="https://github.com/crrvx/dsh-transcript-zoom"><img src="https://img.shields.io/badge/version-v0.1.3-8AB4FF?labelColor=1B1C20" alt="版本 v0.1.3"></a>
   <img src="https://img.shields.io/badge/platform-DSH%20Web-2F2A22?labelColor=1B1C20" alt="平台 DSH Web">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-F0F1F5?labelColor=1B1C20" alt="许可证 AGPL-3.0"></a>
 </p>
@@ -35,4 +35,4 @@ DSH 自带的字号设置会调整整个界面的文字，却没有办法只作�
 - 只改字号，不改布局：列宽仍由聊天宽度控件决定，图片、边框和间距保持原样，文字照常折行。
 - 只作用于默认聊天视图的正文列（`[data-chat-flow]`）。其他会话视图有各自的排版，不共用这一列，因此不受影响。
 - 停用或移除插件即可恢复默认字号；已选倍率仍留在本浏览器的 localStorage 里，重新启用后继续生效。
-- 「设置 → 字号大小」调整的是整个界面的文字（正文、工具行、输入框、侧栏预览一起变），无法只改正文；本插件的倍率只作用于正文列，两者相互独立、可以叠加——例如字号 130% 再叠正文 130%，正文里是 169% 的字。
+- 「设置 → 字号大小」调整的是整个界面的文字（正文、工具行、输入框、侧栏预览一起变），无法只改正文；本插件的倍率只作用于正文列，两者相互独立、可以叠加。
