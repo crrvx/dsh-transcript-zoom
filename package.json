@@ -1,6 +1,6 @@
 {
   "name": "dsh-transcript-zoom",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "description": "Zooms the text of the conversation transcript (正文) — one factor chip: left click enlarges, right click shrinks, middle click or long press resets; touch: swipe up/down and long press, 0.5–2.5, remembered per browser.",
   "type": "module",
@@ -20,7 +20,7 @@
     "README.md"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.3 <0.3.0"
+    "dsh": ">=0.2.2-rc.3 <0.5.0-0"
   },
   "dsh": {
     "bundle": {
